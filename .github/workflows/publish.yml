@@ -1,0 +1,28 @@
+name: Publish to npm
+
+# Publishes with npm provenance, as required for n8n community node verification.
+# Uses npm trusted publishing (OIDC): in npm, open the package settings and add
+# this repository and workflow file (publish.yml) as a trusted publisher.
+# Trigger: create a GitHub release, or run the workflow manually.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm publish --provenance --access public
