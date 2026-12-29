@@ -8,7 +8,8 @@ Real UK SIM cards on UK networks (not VoIP). You pay per rental (roughly 0.80 to
 
 ```bash
 npm i -D cypress-sms-florin
-export SMS_FLORIN_API_KEY=...   # create one at https://flo-voice1.com/api-access
+export SMS_FLORIN_API_KEY=sf_sandbox   # free sandbox: fake number, code 123456, no account needed
+# for real UK numbers, create your own key at https://flo-voice1.com/api-access
 ```
 
 The key is read in Node (a Cypress task), so it never reaches the browser.
